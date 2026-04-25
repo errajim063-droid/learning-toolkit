@@ -1,0 +1,43 @@
+{
+  "name": "learning-toolkit",
+  "version": "1.0.0",
+  "description": "Claude Code skills for technical learning: explain concepts step-by-step, generate daily revision cards, and auto-detect unexplained jargon.",
+  "author": {
+    "name": "Hajar",
+    "email": "errajim063@gmail.com"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/hajar/learning-toolkit",
+  "skills": [
+    {
+      "name": "explain-concept",
+      "file": "commands/explain-concept.md",
+      "description": "Explain any technical concept with definition, analogy, example, exercise and comprehension check."
+    },
+    {
+      "name": "daily-review-card",
+      "file": "commands/daily-review-card.md",
+      "description": "Generate a colour-coded revision card from all concepts learned during the session."
+    },
+    {
+      "name": "check-jargon",
+      "file": "commands/check-jargon.md",
+      "description": "Scan any explanation for unexplained technical terms and suggest plain-language definitions."
+    }
+  ],
+  "hooks": [
+    {
+      "event": "PostToolUse",
+      "matcher": "Write",
+      "type": "prompt",
+      "description": "Automatically scan every written file for unexplained jargon (notify-only, never blocks)."
+    }
+  ],
+  "install": {
+    "windows": {
+      "powershell": "install.ps1",
+      "batch": "install.bat"
+    }
+  },
+  "claudeCodeVersion": ">=1.0.0"
+}
